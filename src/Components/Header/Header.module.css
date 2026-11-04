@@ -1,131 +1,161 @@
-.container{
-  width: 100%;
-  background: #fff;
-  border-bottom: 1px solid var(--color-border);
-  padding: 8px 0;
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
-.content{
+.bar {
   display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 68px;
+}
+
+.brand img {
+  height: 42px;
+  width: auto;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.iconButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-control);
+  font-size: 1.4rem;
+}
+
+.iconButton:hover {
+  background: rgba(16, 31, 56, 0.07);
+}
+
+.badge {
+  position: absolute;
+  top: 3px;
+  right: 1px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--tomato);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
   flex-direction: column;
   gap: 12px;
-  align-items: center;
+  padding: 16px var(--gutter) 24px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 
-.links{ 
+.open {
   display: flex;
-  flex-direction: row;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  max-width: 500px;
 }
 
-.brand{
+.search {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: clamp(20px, 6vw, 28px);
-  color: var(--color-text-dark);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-control);
+  background: var(--surface);
 }
 
-.logo{
-  display: flex;
-  align-items: center;
+.search:focus-within {
+  outline: 3px solid var(--tomato);
+  outline-offset: 2px;
 }
 
-.logo img{
-  width: 40px;
-  height: 40px;
-  object-fit: cover;
-  border-radius: 24px;
-}
-
-.hamburger{
-  display: inline-block;
-  font-size: 24px;
-  background: transparent;
-  border: none;
-}
-
-.search_bar{
-  display: flex;
-  max-width: 500px;
-  width: 100%;
-  overflow: hidden;
-}
-
-.search_bar input{
+.search input {
   flex: 1;
-  padding: 2px 6px;
-  font-size: clamp(12px, 2.5vw, 16px);
-  border: none;
-  width: 100%;
-  border: 2px solid black;
-  border-right: transparent;
-  border-top-left-radius: 8px;
-  border-bottom-left-radius: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
 }
 
-.search_bar button{
+.search input:focus {
+  outline: none;
+}
+
+.search button {
+  width: 48px;
+  font-size: 1.1rem;
+}
+
+.nav {
   display: flex;
-  align-items: center;
-  padding: 6px 10px;
-  border: solid black 2px;
-  border-top-right-radius: 8px;
-  border-bottom-right-radius: 8px;
+  flex-direction: column;
 }
 
-.nav{
-  display: none;
-  width: 400px;
+.nav a {
+  padding: 12px 4px;
+  font-weight: 600;
 }
 
-.button {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--color-primary);
-  color: #fff;
-  padding: 8px 12px;
-  border-radius: 8px;
-  font-size: clamp(12px, 2.5vw, 16px);
+.active {
+  color: var(--tomato);
 }
 
-
-@media screen and (min-width: 1024px) {
-
-  .content{
-    flex-direction: row;
-    max-width: 1100px;
-    width: 100%;
-  }
-
-  .links{
-    width: fit-content;
-  }
-
-  .hamburger{
+@media (min-width: 900px) {
+  .hamburger {
     display: none;
   }
 
-  .nav{
+  .panel {
+    position: static;
     display: flex;
+    flex: 1;
     flex-direction: row;
-    justify-content: space-between;
     align-items: center;
-    flex: 0 0 450px;
-    gap: 20px;
-    
+    justify-content: flex-end;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    background: transparent;
   }
 
-  .anchors{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    gap: 10px;
+  .search {
+    width: 260px;
+  }
+
+  .nav {
+    flex-direction: row;
+    gap: 4px;
+  }
+
+  .nav a {
+    padding: 8px 12px;
+    border-radius: var(--radius-control);
+  }
+
+  .nav a:hover {
+    background: rgba(16, 31, 56, 0.07);
+  }
+
+  .actions {
+    margin-left: 0;
   }
 }

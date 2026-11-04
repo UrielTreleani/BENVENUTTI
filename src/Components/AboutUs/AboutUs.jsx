@@ -1,17 +1,25 @@
-import styles from "./AboutUs.module.css"
+import styles from './AboutUs.module.css'
 
 function AboutUs() {
   return (
-    <section className={styles.container} id="about-us">
-      <div className={`${styles.content} layout-container`}>
-          <h2 className={styles.title}>
-              Nosotros
-          </h2>
-          <div className={styles.description}>
-            <p>
-                Somos un negocio que hacemos todo con amor, y creemos que no hay mayor acto de amar que servirle comida al otro. Por lo cual  acá en Benvenutti trabajamos con la primera calidad siempre, para traer a tu mesa lo mejor de la gastronomía.
-            </p>
-          </div>
+    <section className={styles.section} id="about-us">
+      <div className={`container ${styles.inner}`}>
+        <img
+          className={styles.logo}
+          src="/logo.webp"
+          alt="Benvenutti: panes, helados, almuerzos y postres"
+          width="507"
+          height="333"
+          loading="lazy"
+        />
+        <div className={styles.text}>
+          <h2>Nosotros</h2>
+          <p>
+            Somos un negocio que hace todo con amor y cree que no hay mayor acto de amor que
+            servirle comida al otro. Por eso, en Benvenutti trabajamos siempre con primera calidad,
+            para traer a tu mesa lo mejor de la gastronomía.
+          </p>
+        </div>
       </div>
     </section>
   )

@@ -1,44 +1,52 @@
-import styles from "./FilterMenu.module.css"
-import filterList from "../../data/filterData"
+import { formatPrice } from '../../utils/format'
+import styles from './FilterMenu.module.css'
 
-function FilterMenu({selectedCategories, handleCategoryChange, handlePriceChange, value, maxPrice, isOpen}) {
+function FilterMenu({ id, open, categories, selected, onToggle, price, maxPrice, onPriceChange, onClear, hasFilters }) {
+  return (
+    <aside id={id} className={`${styles.panel} ${open ? styles.open : ''}`} aria-label="Filtros">
+      <div className={styles.head}>
+        <h2>Filtros</h2>
+        {hasFilters && (
+          <button type="button" className={styles.clear} onClick={onClear}>
+            Quitar filtros
+          </button>
+        )}
+      </div>
 
-    return (
-        <div className={isOpen ? `${styles.container} ${styles.open}` : styles.container}>
-            <div className={styles.titleBox}>
-                <span className={styles.title}>
-                    Filtros
-                </span>
-            </div>
-            <div className={styles.categories}>
-                <span className={styles.subtitle}>
-                    CATEGORIAS
-                </span>
-                {
-                    filterList.map(filter => (
-                        <label className={styles.category} key={filter}>
-                            <input type="checkbox" value={filter.toLowerCase()} checked={selectedCategories.includes(filter.toLowerCase())} onChange={handleCategoryChange} className={styles.checkbox}/>
-                            {filter}
-                        </label>
-                    ))
-                }
-            </div>
-            <div className={styles.range}>
-                <span>
-                    RANGO DE PRECIO
-                </span>
-                <div className={styles.slide}>
-                    <span>
-                        $0
-                    </span>
-                    <input type="range" min={0} max={maxPrice} step={5} value={value}  onChange={handlePriceChange} className={styles.slider}/>
-                    <output>
-                        ${value}
-                    </output>
-                </div>
-            </div>
-        </div>
-    )
+      <fieldset className={styles.group}>
+        <legend>Categorías</legend>
+        {categories.map((category) => (
+          <label key={category.value} className={styles.check}>
+            <input
+              type="checkbox"
+              checked={selected.includes(category.value)}
+              onChange={() => onToggle(category.value)}
+            />
+            {category.label}
+          </label>
+        ))}
+      </fieldset>
+
+      <div className={styles.group}>
+        <label htmlFor="precio-maximo" className={styles.legend}>
+          Precio máximo
+        </label>
+        <input
+          id="precio-maximo"
+          type="range"
+          min={0}
+          max={maxPrice}
+          step={500}
+          value={price}
+          onChange={(event) => onPriceChange(Number(event.target.value))}
+          className={styles.slider}
+        />
+        <output htmlFor="precio-maximo" className={styles.price}>
+          Hasta {formatPrice(price)}
+        </output>
+      </div>
+    </aside>
+  )
 }
 
 export default FilterMenu

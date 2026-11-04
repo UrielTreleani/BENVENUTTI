@@ -1,16 +1,45 @@
-# React + Vite
+# Benvenutti
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Tienda online de Benvenutti (panes, viandas, postres y ensaladas de fruta). Hecha con React, Vite y React Router.
+Los pedidos se arman en el carrito y se envían por WhatsApp.
 
-Currently, two official plugins are available:
+## Cómo correrlo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # servidor de desarrollo
+npm run build    # versión para producción (carpeta dist)
+npm run lint     # revisión de código
+```
 
-## React Compiler
+## Dónde cambiar cosas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Qué | Dónde |
+| --- | --- |
+| Teléfono, mail, horarios, zonas de entrega | `src/config.js` |
+| Productos, precios, descripciones, categorías | `src/data/productsData.js` |
+| Lista de categorías del filtro | `src/data/filterData.js` |
+| Colores, tipografías y espaciados | variables al inicio de `src/Styles/global.css` |
+| Fotos de productos | carpeta `public/` (formato WebP, hasta ~900 px de ancho) |
 
-## Expanding the ESLint configuration
+Para agregar un producto, copiá una línea de `productsData.js`, cambiale el `id` (único) y subí la foto a `public/`.
+Si le agregás la categoría `destacado`, aparece en la portada.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Estructura
+
+```
+src/
+  Components/   piezas reutilizables (Header, Footer, Hero, ProductCard, filtros...)
+  Screens/      una carpeta por pantalla (inicio, menú, producto, carrito, checkout, 404)
+  Contexts/     carrito (se guarda en localStorage)
+  hooks/        useCart, useMediaQuery
+  utils/        formato de precios y armado del mensaje de WhatsApp
+  data/         productos y categorías
+  Styles/       estilos globales y variables
+```
+
+## Próximos pasos sugeridos
+
+1. Reemplazar descripciones y fotos provisorias por las reales.
+2. Pasar los productos a una base de datos (Supabase) para poder editarlos sin tocar código.
+3. Sumar cobro online (Mercado Pago) con un backend que cree la preferencia de pago.

@@ -1,66 +1,94 @@
-import Footer from "../../Components/Footer/Footer";
-import Header from "../../Components/Header/Header";
-import productList from "../../data/productsData";
-import "./CartScreen.css";
-import { useNavigate } from "react-router-dom";
+import { Link } from 'react-router-dom'
+import { useCart } from '../../hooks/useCart'
+import { formatPrice } from '../../utils/format'
+import QuantityStepper from '../../Components/QuantityStepper/QuantityStepper'
+import styles from './CartScreen.module.css'
 
-function CartScreen({ cartItems, total }) {
-    const navigate = useNavigate();
+function CartScreen() {
+  const { items, count, total, setQuantity, removeItem } = useCart()
 
+  if (items.length === 0) {
     return (
-        <div>
-            <div className="cart-screen__header-container">
-                <Header/>
-            </div>
-            <section className="cart-container">
-                <h1 className="cart-title">Tu carrito</h1>
-                <div className="cart-content">
-                    <div className="cart-items">
-                        {productList.map((item) => (
-                            <div className="cart-item" key={item.id}>
-                                <img src={item.img} alt={item.name} />
-                                <div className="cart-item-info">
-                                    <h3>{item.name}</h3>
-                                    <span>{item.variant}</span>
-                                    <div className="cart-item-footer">
-                                        <div className="cart-quantity">
-                                            <button>-</button>
-                                                <span>{item.quantity}</span>
-                                            <button>+</button>
-                                        </div>
-                                        <span className="cart-item-price">
-                                            ${item.price * item.quantity}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                    <aside className="cart-summary">
-                        <h4>Resumen de compra</h4>
-                        <div className="summary-row">
-                            <span>Subtotal</span>
-                            <span>${total}</span>
-                        </div>
-                        <div className="summary-row">
-                            <span>Envío</span>
-                            <span>Calculado al finalizar</span>
-                        </div>
-                        <div className="summary-row summary-total">
-                            <span>Total</span>
-                            <span>${total}</span>
-                        </div>
-                        <button onClick={() => navigate("/checkout")}>
-                            Finalizar compra
-                        </button>
-                    </aside>
+      <section className={`container ${styles.empty}`}>
+        <h1>Tu carrito está vacío</h1>
+        <p>Sumá productos del menú y armamos tu pedido.</p>
+        <Link to="/menu" className="btn btn-primary">
+          Ver el menú
+        </Link>
+      </section>
+    )
+  }
+
+  return (
+    <div className="container">
+      <div className="page-head">
+        <h1>Tu carrito</h1>
+      </div>
+
+      <div className={styles.layout}>
+        <ul className={styles.items}>
+          {items.map(({ product, quantity }) => (
+            <li key={product.id} className={styles.item}>
+              <Link to={`/producto/${product.id}`} className={styles.thumb} aria-hidden="true" tabIndex={-1}>
+                <img src={product.img} alt="" width="96" height="96" loading="lazy" />
+              </Link>
+              <div className={styles.details}>
+                <h2 className={styles.name}>
+                  <Link to={`/producto/${product.id}`}>{product.name}</Link>
+                </h2>
+                <span className={styles.unit}>{formatPrice(product.price)} c/u</span>
+                <div className={styles.controls}>
+                  <QuantityStepper
+                    value={quantity}
+                    onChange={(value) => setQuantity(product.id, value)}
+                    label={`Cantidad de ${product.name}`}
+                  />
+                  <button
+                    type="button"
+                    className={styles.remove}
+                    onClick={() => removeItem(product.id)}
+                    aria-label={`Quitar ${product.name} del carrito`}
+                  >
+                    <i className="bi bi-trash3" aria-hidden="true"></i>
+                    Quitar
+                  </button>
                 </div>
-            </section>
-            <div className="cart-screen__footer-contianer">
-                <Footer/>
+              </div>
+              <span className={styles.lineTotal}>{formatPrice(product.price * quantity)}</span>
+            </li>
+          ))}
+        </ul>
+
+        <aside className={styles.summary} aria-label="Resumen del pedido">
+          <h2>Resumen</h2>
+          <dl>
+            <div>
+              <dt>Productos</dt>
+              <dd>{count}</dd>
             </div>
-        </div>
-    );
+            <div>
+              <dt>Subtotal</dt>
+              <dd>{formatPrice(total)}</dd>
+            </div>
+            <div>
+              <dt>Envío</dt>
+              <dd>A coordinar</dd>
+            </div>
+            <div className={styles.total}>
+              <dt>Total</dt>
+              <dd>{formatPrice(total)}</dd>
+            </div>
+          </dl>
+          <Link to="/checkout" className="btn btn-primary">
+            Finalizar pedido
+          </Link>
+          <Link to="/menu" className={styles.continue}>
+            Seguir comprando
+          </Link>
+        </aside>
+      </div>
+    </div>
+  )
 }
 
-export default CartScreen;
+export default CartScreen
