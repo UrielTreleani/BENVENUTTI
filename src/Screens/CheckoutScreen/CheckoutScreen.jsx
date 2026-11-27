@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BUSINESS } from '../../config'
 import { useCart } from '../../hooks/useCart'
+import { useProducts } from '../../hooks/useProducts'
 import { formatPrice } from '../../utils/format'
 import { buildOrderMessage, whatsappLink } from '../../utils/whatsapp'
 import styles from './CheckoutScreen.module.css'
@@ -19,6 +20,7 @@ const validate = (form) => {
 
 function CheckoutScreen() {
   const { items, total, clearCart } = useCart()
+  const { loading } = useProducts()
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
   const [sentUrl, setSentUrl] = useState(null)
@@ -63,6 +65,14 @@ function CheckoutScreen() {
             Volver al inicio
           </Link>
         </div>
+      </section>
+    )
+  }
+
+  if (loading) {
+    return (
+      <section className="container page-head">
+        <p>Cargando tu pedido...</p>
       </section>
     )
   }
@@ -139,16 +149,12 @@ function CheckoutScreen() {
 
           <fieldset className={styles.card}>
             <legend>Forma de pago</legend>
-            {['Efectivo', 'Transferencia bancaria'].map((option) => (
+            {['Efectivo', 'Transferencia'].map((option) => (
               <label key={option} className={styles.radio}>
                 <input type="radio" name="payment" value={option} checked={form.payment === option} onChange={handleChange} />
                 {option}
               </label>
             ))}
-            <label className={`${styles.radio} ${styles.disabled}`}>
-              <input type="radio" name="payment" disabled />
-              Mercado Pago (próximamente)
-            </label>
             <p className={styles.hint}>El pago y el costo del envío se confirman por WhatsApp.</p>
           </fieldset>
         </div>

@@ -1,11 +1,22 @@
 import { Link } from 'react-router-dom'
 import { useCart } from '../../hooks/useCart'
+import { useProducts } from '../../hooks/useProducts'
 import { formatPrice } from '../../utils/format'
+import { maxQuantity } from '../../utils/stock'
 import QuantityStepper from '../../Components/QuantityStepper/QuantityStepper'
 import styles from './CartScreen.module.css'
 
 function CartScreen() {
   const { items, count, total, setQuantity, removeItem } = useCart()
+  const { loading } = useProducts()
+
+  if (loading) {
+    return (
+      <section className="container page-head">
+        <p>Cargando tu carrito...</p>
+      </section>
+    )
+  }
 
   if (items.length === 0) {
     return (
@@ -41,6 +52,7 @@ function CartScreen() {
                   <QuantityStepper
                     value={quantity}
                     onChange={(value) => setQuantity(product.id, value)}
+                    max={maxQuantity(product)}
                     label={`Cantidad de ${product.name}`}
                   />
                   <button

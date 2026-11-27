@@ -203,7 +203,7 @@ button {
 
 /* Cabecera de cada pantalla interna */
 .page-head {
-  padding: clamp(32px, 6vw, 64px) 0 clamp(20px, 3vw, 32px);
+  padding: clamp(32px, 6vw, 64px) clamp(20px, 3vw, 32px);
 }
 
 .page-head h1 {

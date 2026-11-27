@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import productList from '../../data/productsData'
 import { useCart } from '../../hooks/useCart'
+import { useProducts } from '../../hooks/useProducts'
 import { formatPrice } from '../../utils/format'
+import { isPurchasable, maxQuantity, stockLabel } from '../../utils/stock'
 import QuantityStepper from '../../Components/QuantityStepper/QuantityStepper'
 import NotFoundScreen from '../NotFoundScreen/NotFoundScreen'
 import styles from './ProductScreen.module.css'
@@ -12,15 +13,29 @@ const capitalize = (text) => text.charAt(0).toUpperCase() + text.slice(1)
 function ProductScreen() {
   const { id_product } = useParams()
   const { addItem } = useCart()
+  const { products, loading } = useProducts()
   const [quantity, setQuantity] = useState(1)
   const [added, setAdded] = useState(false)
 
-  const product = productList.find((item) => item.id === id_product)
+  if (loading) {
+    return (
+      <div className={`container ${styles.page}`}>
+        <p className={styles.loading}>Cargando producto...</p>
+      </div>
+    )
+  }
+
+  const product = products.find((item) => item.id === id_product)
 
   if (!product) return <NotFoundScreen />
 
+  const purchasable = isPurchasable(product)
+  const max = maxQuantity(product)
+  const currentQuantity = Math.max(1, Math.min(quantity, max))
+  const label = stockLabel(product)
+
   const handleAdd = () => {
-    addItem(product.id, quantity)
+    addItem(product.id, currentQuantity)
     setAdded(true)
   }
 
@@ -46,6 +61,11 @@ function ProductScreen() {
         <div className={styles.info}>
           <h1>{product.name}</h1>
           <p className={styles.price}>{formatPrice(product.price)}</p>
+          {label && (
+            <p className={`${styles.stock} ${label.tone === 'out' ? styles.stockOut : styles.stockLow}`}>
+              {label.text}
+            </p>
+          )}
           <p className={styles.description}>{product.description}</p>
 
           <ul className={styles.tags}>
@@ -57,21 +77,30 @@ function ProductScreen() {
           </ul>
 
           <div className={styles.buy}>
-            <div className={styles.quantity}>
-              <span className={styles.label}>Cantidad</span>
-              <QuantityStepper value={quantity} onChange={handleQuantity} />
-              <span className={styles.subtotal}>Subtotal: {formatPrice(product.price * quantity)}</span>
-            </div>
+            {purchasable ? (
+              <>
+                <div className={styles.quantity}>
+                  <span className={styles.label}>Cantidad</span>
+                  <QuantityStepper value={currentQuantity} onChange={handleQuantity} max={max} />
+                  <span className={styles.subtotal}>
+                    Subtotal: {formatPrice(product.price * currentQuantity)}
+                  </span>
+                </div>
 
-            <button type="button" className="btn btn-primary" onClick={handleAdd}>
-              Agregar al carrito
-            </button>
+                <button type="button" className="btn btn-primary" onClick={handleAdd}>
+                  Agregar al carrito
+                </button>
 
-            {added && (
-              <p className={styles.confirm} role="status">
-                <i className="bi bi-check-circle-fill" aria-hidden="true"></i>
-                Agregado al carrito.{' '}
-                <Link to="/carrito">Ver carrito</Link>
+                {added && (
+                  <p className={styles.confirm} role="status">
+                    <i className="bi bi-check-circle-fill" aria-hidden="true"></i>
+                    Agregado al carrito. <Link to="/carrito">Ver carrito</Link>
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className={styles.subtotal}>
+                Por ahora no podemos tomar pedidos de este producto. Mirá el resto del menú o consultanos por WhatsApp.
               </p>
             )}
           </div>

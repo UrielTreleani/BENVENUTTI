@@ -19,3 +19,11 @@
   margin-top: 4px;
   color: var(--muted);
 }
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--muted);
+}

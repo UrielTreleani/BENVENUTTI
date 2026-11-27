@@ -1,3 +1,7 @@
+// Con Supabase configurado, los productos se leen de la base de datos y se editan desde /admin.
+// Este archivo queda como RESPALDO (si Supabase no está configurado) y como fuente del SQL inicial
+// (supabase/schema.sql). Cambiarlo no modifica los productos de la base de datos.
+//
 // TODO: reemplazar las descripciones por las reales (ingredientes, tamaños, porciones)
 // y las fotos repetidas por fotos propias de cada producto.
 // Las categorías van en minúsculas y deben coincidir con las de filterData.js
